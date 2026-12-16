@@ -29,7 +29,8 @@
 
 ## 4. 進行中
 
-- [ ] **Owner：第一次 commit + push 上 GitHub**（而家 remote 仲係空，Wan clone 唔到內容）
+- [ ] **Owner：push `main` 上 GitHub**（本機已 commit `5059f23`；push 因帳號 `vcoitcode` 對 `codemachine001/cycling_travel_system` 無寫入權限而失敗）
+- [ ] Owner：用 `codemachine001` 登入 push，或把 `vcoitcode` 加成該 repo 嘅 write collaborator
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
 - [ ] Wan：用 Muse 跟 `docs/runbooks/checkout-from-github-for-wan.md` clone，再預覽
 - [ ] Owner／Desktop AI：繼續 PR-002+（shared／DB／地圖等）
@@ -38,6 +39,7 @@
 
 - 2026-12-16：合併 Muse 規格 + Wan 12 項需求文件 + monorepo／infra／mobile 預留骨架
 - 2026-12-16：新增 Wan 從 GitHub checkout 指南 `docs/runbooks/checkout-from-github-for-wan.md`
+- 2026-12-16：本機 root commit `5059f23`（尚未成功 push）
 
 ## 6. 下一步
 
