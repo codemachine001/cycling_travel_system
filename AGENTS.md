@@ -1,0 +1,36 @@
+# AGENTS.md — rules for Muse Code / Desktop AI / other coding agents
+
+Read before any code change. Product truth: `docs/product/`. Architecture: `docs/design/cycling-travel-system-architecture.md`.
+
+## Roles
+
+- **Wan + Meta Muse:** product ideas + `content/routes/**` + `docs/product/**`. Owner merges.
+- **Owner + coding agent:** implement `apps/**`, `packages/**`; may touch `infra/**` only when Owner asks.
+- **Native apps:** `apps/mobile/` is **reserved** (Expo/RN later). Do not build iOS/Android in Phase 1 unless Owner asks.
+
+## Do
+
+1. Prefer TypeScript. Shared types/Zod live in `packages/shared`.
+2. Domain data goes through **`apps/api`** (`/api/v1/...`). **No Next.js Route Handlers for domain data.**
+3. Phase 1 route writes: **Git `content/routes/` only** (`.md` + sibling `.gpx`/`.geojson`). Seed upserts by slug.
+4. Maps: mainland **Gaode / Tianditu**; HK/TW/JP prefer **Google Maps**; never Google as mainland basemap. Store WGS-84; convert for GCJ-02 display.
+5. Food POIs: Dianping **&lt; 4.1 → do not recommend**; always show source + date or 「未查到」.
+6. Update `handoff.md` when finishing a work slice.
+7. UI chrome: ZH + EN; agent-facing docs for Wan may be 繁體中文.
+
+## Do not
+
+- Commit secrets, real `.env`, map keys, AWS keys.
+- Change `infra/**`, production workflows, or auth crypto without Owner request.
+- Invent ratings, prices, popularity, or photo provenance.
+- Use waypoints alone as the cycling track — published routes need dense `track_geojson` / GPX.
+- Implement live rider rescue, point-to-point planner, or Strava sync in Phase 1 unless Owner expands scope (see `wan-content-requirements.md` phases).
+
+## Preview
+
+See `docs/runbooks/preview-for-wan.md` and `docs/runbooks/local-dev.md`.
+
+## Auth (v1)
+
+- Access: `Authorization: Bearer` (client memory). SSR remains anonymous.
+- Refresh: httpOnly cookie on **API host only**; require `X-Requested-With: fetch` on refresh/logout.

@@ -1,0 +1,32 @@
+{
+  "name": "cycling-travel-system",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cycling travel website, API, and AWS infra (Shenzhen + Hong Kong first)",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "infra"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d mysql",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run migrate -w @cts/db",
+    "seed": "npm run seed -w @cts/api",
+    "infra:synth": "npm run synth -w @cts/infra",
+    "infra:deploy:dev": "npm run deploy:dev -w @cts/infra"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.9.9"
+}

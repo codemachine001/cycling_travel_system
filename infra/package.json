@@ -1,0 +1,16 @@
+{
+  "name": "@cts/infra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "synth": "echo \"cdk synth: wire stacks in PR-010\" && exit 0",
+    "deploy:dev": "echo \"cdk deploy dev: implement in PR-010\" && exit 0",
+    "deploy:prod": "echo \"cdk deploy prod: implement in PR-010\" && exit 0",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo \"infra lint: TODO\""
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

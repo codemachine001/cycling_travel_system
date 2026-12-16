@@ -1,0 +1,11 @@
+{
+  "name": "@cts/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "echo \"migrations: implement MySQL runner in PR-003\"",
+    "typecheck": "echo \"db typecheck: skip until PR-003\"",
+    "lint": "echo \"db lint: TODO\""
+  }
+}
