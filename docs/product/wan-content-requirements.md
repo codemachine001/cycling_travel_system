@@ -1,7 +1,8 @@
 # Wan content / feature requirements (merged 2026-12-16)
 
 Source: Wan’s product list for the cycling travel website.  
-Cross-check: Muse `FEATURE-SPEC.md`, architecture design doc.
+Cross-check: Muse `FEATURE-SPEC.md`, architecture design doc.  
+**Phase 1 review checklist:** `docs/product/phase-1-review-checklist.md`
 
 ## Collaboration
 

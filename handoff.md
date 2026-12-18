@@ -7,6 +7,7 @@
 - 單車旅行／悠閒騎行平台：網站 + API + AWS；稍後 **Apple／Android**（`apps/mobile` 已預留）。
 - Phase 1：深圳＋香港策展路線瀏覽、地圖、內容 Git 種子。
 - 產品規格：`docs/product/FEATURE-SPEC.md`、`docs/product/wan-content-requirements.md`
+- Phase 1 檢視清單：`docs/product/phase-1-review-checklist.md`
 - 架構：`docs/design/cycling-travel-system-architecture.md`
 - Agent 規則：`AGENTS.md`
 
