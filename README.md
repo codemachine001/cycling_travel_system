@@ -8,10 +8,12 @@ Native **iOS / Android** reserved under `apps/mobile` (not built in Phase 1).
 
 | Person | Tool | Role |
 | --- | --- | --- |
-| Wan | Meta Muse | Ideas, content drafts, product docs |
-| Owner | GitHub + Desktop AI | Merge, API/AWS, release |
+| Wan | Meta Muse | Ideas, content drafts, product docs **on a branch + PR** |
+| Owner | GitHub + Desktop AI | Review/merge PRs, API/AWS, release |
 
-Start here for agents: **`handoff.md`** → **`AGENTS.md`** → `docs/product/`.
+**Branching rule:** do **not** commit or push directly to `main`. See **`CONTRIBUTING.md`**.
+
+Start here for agents: **`handoff.md`** → **`AGENTS.md`** → `CONTRIBUTING.md` → `docs/product/`.
 
 **Wan first step (繁體):** clone from GitHub → `docs/runbooks/checkout-from-github-for-wan.md`  
 Then preview: `docs/runbooks/preview-for-wan.md`

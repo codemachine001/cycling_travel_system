@@ -10,45 +10,48 @@
 - Phase 1 檢視清單：`docs/product/phase-1-review-checklist.md`
 - 架構：`docs/design/cycling-travel-system-architecture.md`
 - Agent 規則：`AGENTS.md`
+- **分支規則：`CONTRIBUTING.md`（禁止直接改 `main`）**
 
 ## 2. 而家狀態（2026-12-16）
 
-- GitHub repo：`https://github.com/codemachine001/cycling_travel_system.git`
+- GitHub repo：`https://github.com/codemachine001/cycling_travel_system.git`（`main` 已有骨架）
 - 已合併：Muse lean 產品文件 → `docs/product/`；架構設計 → `docs/design/`
+- Phase 1 檢視清單：`docs/product/phase-1-review-checklist.md`
 - 已建立 monorepo 骨架：`apps/web`、`apps/api`、`apps/mobile`（預留）、`packages/*`、`infra/`、`content/routes/`
-- 可運行 Next／Express 業務程式仍待後續 PR 填入
+- 可運行 Next／Express 業務程式仍待後續 **PR**（唔好直接喺 `main` 做）
 - Hosting：AWS（Amplify web + ECS API + RDS）；見 `infra/`、`docs/runbooks/deploy.md`
 - Wan 本機預覽提示：`docs/runbooks/preview-for-wan.md`
+- Wan checkout：`docs/runbooks/checkout-from-github-for-wan.md`
 
 ## 3. 規則（摘要）
 
-1. 開工讀本檔 + `AGENTS.md` + 相關 `docs/product/*`
-2. Branch／PR；唔好亂改 main
+1. 開工讀本檔 + `AGENTS.md` + `CONTRIBUTING.md` + 相關 `docs/product/*`
+2. **強制：所有改動用新 branch + Pull Request；禁止直接 commit／push `main`**
 3. 唔作假評分／價錢／熱門
 4. 收費、部署、刪資料、改 `infra/` → 先等 Owner 確認
-5. Wan 可隨時用 Muse 提新功能（idea-intake）；Owner merge
+5. Wan 可隨時用 Muse 提新功能（idea-intake）；用 branch／PR；Owner merge
 
 ## 4. 進行中
 
-- [ ] **Owner：push `main` 上 GitHub**（本機已 commit `5059f23`；push 因帳號 `vcoitcode` 對 `codemachine001/cycling_travel_system` 無寫入權限而失敗）
-- [ ] Owner：用 `codemachine001` 登入 push，或把 `vcoitcode` 加成該 repo 嘅 write collaborator
+- [ ] Owner：喺 GitHub 為 `main` 開 Branch protection（Require a pull request）
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
 - [ ] Wan：用 Muse 跟 `docs/runbooks/checkout-from-github-for-wan.md` clone，再預覽
-- [ ] Owner／Desktop AI：繼續 PR-002+（shared／DB／地圖等）
+- [ ] Owner／Desktop AI：繼續 PR-002+（shared／DB／地圖等）——**一律新 branch**
 
 ## 5. 已完成
 
 - 2026-12-16：合併 Muse 規格 + Wan 12 項需求文件 + monorepo／infra／mobile 預留骨架
-- 2026-12-16：新增 Wan 從 GitHub checkout 指南 `docs/runbooks/checkout-from-github-for-wan.md`
-- 2026-12-16：本機 root commit `5059f23`（尚未成功 push）
+- 2026-12-16：新增 Wan 從 GitHub checkout 指南；Phase 1 review checklist；`main` 已 push
+- 2026-12-16：文件化「禁止直接改 main」→ `CONTRIBUTING.md` + `AGENTS.md`（本 branch）
 
 ## 6. 下一步
 
-1. Owner push `main` 上 GitHub
-2. Wan clone + `npm run dev`（Muse 帶路）
-3. Shared Zod + geo helpers（PR-002）
-4. Local MySQL + API read（PR-003/004）
-5. SZ／HK 種子路線（PR-006）
+1. Merge 本 branching-policy PR 入 `main`
+2. Owner 開 GitHub branch protection
+3. Wan clone + `npm run dev`（Muse 帶路）
+4. Shared Zod + geo helpers（PR-002，新 branch）
+5. Local MySQL + API read（PR-003/004）
+6. SZ／HK 種子路線（PR-006）
 
 ## 7. Agent 交接記錄
 
