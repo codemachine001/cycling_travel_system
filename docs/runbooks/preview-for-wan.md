@@ -18,7 +18,8 @@
 6. 用瀏覽器打開你顯示嘅網址（通常 http://localhost:3000）
 7. 用繁體中文逐步告訴我：而家做到邊步、要撳咩、失敗點睇錯誤。
 8. 唔好部署上正式網站、唔好開收費雲服務、唔好改 infra/、AWS、密碼、.env 真實秘密，除非我明確要求。
-9. 做完更新 handoff.md：預覽指令、成功與否、下一步。
+9. **禁止直接改 main**：若要改檔（包括 handoff.md），先 git checkout -b …，push 後開 PR。見 CONTRIBUTING.md。
+10. 做完更新 handoff.md（喺 branch 上）：預覽指令、成功與否、下一步。
 ```
 
 ## Owner 預覽（完整本地：API + MySQL）

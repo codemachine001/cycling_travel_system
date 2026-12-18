@@ -33,7 +33,8 @@ Repo：https://github.com/codemachine001/cycling_travel_system.git
 8. 叫我用瀏覽器打開 http://localhost:3000
 9. 每一步用繁體中文講清楚而家做緊咩、要撳咩、失敗點睇錯誤。
 10. 唔好部署上正式網站、唔好開收費雲、唔好改 infra/、AWS、真實密碼／.env 秘密。
-11. 成功後更新 handoff.md「進行中／已完成」：寫明本機路徑同預覽是否成功。
+11. **重要：之後任何改檔都要開新 git branch，唔好直接 commit／push 去 main。** 見 CONTRIBUTING.md。
+12. 成功後更新 handoff.md「進行中／已完成」：寫明本機路徑同預覽是否成功（如果要改 handoff，先 checkout -b docs/… 再開 PR）。
 
 如果 git clone 話 repo 係空嘅或 404：停低，叫我聯絡 Owner（文仔）先 push 程式上 GitHub。
 ```
@@ -46,12 +47,13 @@ Repo：https://github.com/codemachine001/cycling_travel_system.git
 請幫我更新 cycling_travel_system 並再開預覽（我唔識 IT）。用繁體中文一步步講。
 
 1. 打開我之前 clone 嘅專案資料夾（有 package.json、apps/、handoff.md）。
-2. 執行：git pull
+2. 執行：git checkout main && git pull
 3. 執行：npm install
 4. 執行：npm run dev
 5. 叫我打開 http://localhost:3000
 6. 唔好部署、唔好改 infra/ 同秘密。
-7. 更新 handoff.md 交代結果。
+7. 如果要改任何檔案（包括 handoff.md）：先 git checkout -b <type>/<name>，改完 push branch 再開 PR 入 main；**禁止直接改 main**。
+8. 只預覽、無改檔就唔使開 branch；喺 handoff 口頭交代即可，或者開 docs branch 更新。
 ```
 
 ---
