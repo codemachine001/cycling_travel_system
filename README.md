@@ -62,9 +62,13 @@ npm run dev
 
 ## Product docs
 
+Index of planning files: **`docs/README.md`**.
+
 - Wan’s 12 requirements: `docs/product/wan-content-requirements.md`
 - Muse feature spec: `docs/product/FEATURE-SPEC.md`
-- Architecture: `docs/design/cycling-travel-system-architecture.md`
+- Muse share-site inventory (2026-12-20): `docs/product/muse-prototype-inventory.md`
+- Public UI layout (Wanderlog-style): `docs/product/layout-wanderlog-reference.md`
+- Architecture + PR plan: `docs/design/cycling-travel-system-architecture.md`
 
 ## License / privacy
 
