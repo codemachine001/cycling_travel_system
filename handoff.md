@@ -15,15 +15,13 @@
 - Agent 規則：`AGENTS.md`
 - **分支規則：`CONTRIBUTING.md`（禁止直接改 `main`）**
 
-## 2. 而家狀態（2026-12-20 晚）
+## 2. 而家狀態（2026-12-21）
 
 - GitHub：`https://github.com/codemachine001/cycling_travel_system.git`
 - **本機 clone：** `C:\Users\wyman\OneDrive\Documents\Projects\cycling_travel_system`
-- `main`：`ccb14fd`（骨架 + branching policy）。**未保護 branch**（Owner 待開 Require PR）
-- **待 merge PR：** https://github.com/codemachine001/cycling_travel_system/pull/2  
-  branch `docs/muse-prototype-inventory` @ `b857f7b`  
-  內容：Muse 盤點 + Wanderlog 公開佈局 + `docs/README.md`（**冇 application code**）
-- 可運行 Next／Express 業務仍未做；`content/routes/shenzhen/` 同 `hong-kong/` 仍然空
+- `main`：PR #2 已 merge（docs + Wanderlog IA）。**未保護 branch**（Owner 待開 Require PR）
+- **進行中 branch：** `feat/shared-zod-geo-db` — PR-002 + PR-003
+- 可運行 Next／Express 業務仍未做；`content/routes/` 種子仍空
 - Hosting 計劃：AWS Amplify web + ECS API + RDS `ap-southeast-1`（未 deploy）
 
 ## 3. 規則（摘要）
@@ -36,11 +34,11 @@
 
 ## 4. 進行中
 
-- [ ] Owner **merge PR #2**（docs）入 `main`，然後先 `git checkout main && git pull`
+- [ ] Owner review／merge **PR-002+003** branch `feat/shared-zod-geo-db`
 - [ ] Owner：GitHub `main` Branch protection（Require a pull request）
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
-- [ ] **下一個 coding PR = PR-002** `packages/shared` Zod + WGS84↔GCJ-02（**新 branch**，例如 `feat/shared-zod-geo`）
-- [ ] Wan：clone + `npm run dev`（見 preview runbook；而家只有 placeholder home）
+- [ ] **下一個 coding PR = PR-004** Express API read（regions／cities／routes）
+- [ ] Wan：clone + `npm run dev`（placeholder home 仍然得）
 
 ## 5. 已完成
 
@@ -49,17 +47,24 @@
 - 2026-12-16：文件化「禁止直接改 main」→ `CONTRIBUTING.md` + `AGENTS.md`
 - 2026-12-20：Muse 分享站盤點 + Wanderlog IA → PR https://github.com/codemachine001/cycling_travel_system/pull/2
 
-## 6. 明日其他 agent 開工（複製呢段）
+## 6. 其他 agent 開工
 
-1. 讀：本檔 → `AGENTS.md` → `CONTRIBUTING.md` → `docs/README.md` → `docs/product/layout-wanderlog-reference.md` → `docs/product/muse-prototype-inventory.md`
-2. **禁止 commit／push `main`。** PR #2 merge 之後先拉最新 `main`，再開 **新 branch**。
-3. **第一個 coding 工作：PR-002**（architecture 文件）。唔好先做 planner 引擎、CDK、`apps/mobile`、live 救助。
-4. UI 方向已鎖定：Wanderlog 式 Home / `/guides` / 左文右地圖；內容用 Muse。實作 UI 要等 PR-004 API read（PR-007）。
-5. 唔作假評分／價錢；大陸地圖唔用 Google 做 basemap。
+1. 讀：本檔 → `AGENTS.md` → `CONTRIBUTING.md` → `docs/README.md`
+2. **禁止 commit／push `main`。**
+3. PR-002／003 完成後下一件係 **PR-004** API read。唔好先做 planner 引擎、CDK、`apps/mobile`、live 救助。
+4. UI：Wanderlog Home / `/guides` / 左文右地圖（PR-007，等 PR-004）。
+5. 本機 DB：`npm run db:up` → `npm run db:migrate`（見 `packages/db/README.md`）
 
-順序：PR-002 shared → PR-003 MySQL → PR-004 API read → 之後先並行 PR-006 種子（SZ/HK）同 PR-007 Home+Guides cards。
+順序：PR-002 shared → PR-003 MySQL → **PR-004 API read** → 並行 PR-006 種子同 PR-007 Home+Guides。
 
 ## 7. Agent 交接記錄
+
+### 2026-12-21 — Owner Desktop AI（Grok Build）— PR-002 + PR-003
+
+- 做咗：`packages/shared` Zod（RouteContent／TrackGeojson／POI）+ WGS-84↔GCJ-02 測試；`packages/db` `001_init.sql` + mysql2 migrate runner
+- branch：`feat/shared-zod-geo-db`
+- 未做：Express 讀 API（PR-004）、seed、地圖 UI
+- 下一個：PR-004
 
 ### 2026-12-20 晚 — Owner Desktop AI（Grok Build）— 今日收工交接
 
