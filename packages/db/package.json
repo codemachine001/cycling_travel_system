@@ -7,7 +7,7 @@
     "migrate": "tsx src/migrate.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test src/migrate.test.ts"
+    "test": "tsx --test src/migrate.test.ts src/pii.test.ts"
   },
   "dependencies": {
     "mysql2": "^3.12.0"

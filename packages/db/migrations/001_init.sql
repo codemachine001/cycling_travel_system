@@ -89,13 +89,42 @@ CREATE TABLE pois (
 
 CREATE TABLE users (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  email VARCHAR(255) NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,
-  display_name VARCHAR(128) NOT NULL,
+  email_ciphertext VARBINARY(1024) NOT NULL,
+  email_iv BINARY(16) NOT NULL,
+  email_hash CHAR(64) NOT NULL COMMENT 'HMAC-SHA256 of normalized email; support lookup',
+  display_name_ciphertext VARBINARY(1024) NOT NULL,
+  display_name_iv BINARY(16) NOT NULL,
+  password_hash VARCHAR(255) NULL COMMENT 'optional; email signup is passwordless',
+  email_verified_at DATETIME(3) NULL,
   role ENUM('admin', 'user') NOT NULL DEFAULT 'user',
   created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (id),
-  UNIQUE KEY uq_users_email (email)
+  UNIQUE KEY uq_users_email_hash (email_hash)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE user_identities (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  provider ENUM('email', 'google', 'apple', 'facebook', 'wechat') NOT NULL,
+  provider_subject VARCHAR(255) NOT NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_user_identities_provider_subject (provider, provider_subject),
+  KEY idx_user_identities_user (user_id),
+  CONSTRAINT fk_user_identities_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE email_challenges (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email_hash CHAR(64) NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  purpose ENUM('signup', 'login') NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  consumed_at DATETIME(3) NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_email_challenges_token_hash (token_hash),
+  KEY idx_email_challenges_email_hash (email_hash)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE refresh_tokens (

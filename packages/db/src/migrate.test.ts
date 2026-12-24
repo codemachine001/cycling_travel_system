@@ -27,6 +27,8 @@ describe("migrations", () => {
       "waypoints",
       "pois",
       "users",
+      "user_identities",
+      "email_challenges",
       "refresh_tokens",
     ]) {
       assert.match(sql, new RegExp(`CREATE TABLE ${table}\\b`));
@@ -34,5 +36,9 @@ describe("migrations", () => {
     assert.match(sql, /UNIQUE KEY uq_cities_region_slug \(region_id, slug\)/);
     assert.match(sql, /track_geojson JSON/);
     assert.match(sql, /UNIQUE KEY uq_refresh_tokens_hash \(token_hash\)/);
+    assert.match(sql, /email_ciphertext VARBINARY/);
+    assert.match(sql, /email_iv BINARY\(16\)/);
+    assert.match(sql, /UNIQUE KEY uq_users_email_hash \(email_hash\)/);
+    assert.match(sql, /password_hash VARCHAR\(255\) NULL/);
   });
 });

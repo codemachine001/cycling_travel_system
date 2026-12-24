@@ -373,7 +373,7 @@ Env vars:
 
 **Why not access token cookie on API host alone:** every XHR would need credentials and broader CSRF surface; Bearer for access keeps browse/SSR simple. **Why not BFF in v1:** would require Next auth Route Handlers; deferred to Phase 2 if SSR-authenticated pages become required.
 
-**Endpoints:** `POST /auth/register`, `POST /auth/login` (sets refresh cookie + returns access JWT), `POST /auth/refresh` (cookie + CSRF header → new access + rotated refresh), `POST /auth/logout` (CSRF header + revoke + clear cookie), `GET /me` (Bearer; client-only in v1).
+**Endpoints (passwordless email + social — see `docs/product/auth-pii.md`):** `POST /auth/email/start`, `POST /auth/email/verify`, `GET /auth/oauth/:provider/start`, OAuth callback, `POST /auth/refresh`, `POST /auth/logout`, `GET /me`. Password is **not** required for email signup.
 
 **Roles:** `user` | `contributor` | `admin`. In Phase 1, roles do **not** unlock route CRUD; Muse content path remains **PR to `content/`**.
 
@@ -634,11 +634,30 @@ erDiagram
 
   users {
     bigint id PK
-    string email UK
-    string password_hash
-    string display_name
+    blob email_ciphertext
+    blob email_iv
+    string email_hash UK
+    blob display_name_ciphertext
+    blob display_name_iv
+    string password_hash "nullable"
+    datetime email_verified_at "nullable"
     enum role
     datetime created_at
+  }
+
+  user_identities {
+    bigint id PK
+    bigint user_id FK
+    enum provider
+    string provider_subject
+  }
+
+  email_challenges {
+    bigint id PK
+    string email_hash
+    string token_hash UK
+    enum purpose
+    datetime expires_at
   }
 
   refresh_tokens {
@@ -658,6 +677,8 @@ erDiagram
 - `UNIQUE(cities.region_id, cities.slug)` — **not** global city slug uniqueness
 - `UNIQUE(routes.slug)`
 - `UNIQUE(waypoints.route_id, seq)`
+- `UNIQUE(users.email_hash)`
+- `UNIQUE(user_identities.provider, provider_subject)`
 - `UNIQUE(refresh_tokens.token_hash)`
 - Index `routes(city_id, status, difficulty)`
 - Index `refresh_tokens(user_id, expires_at)`
@@ -746,7 +767,7 @@ Rejected: dual source of truth. API CRUD deferred to Phase 2 with explicit draft
 | CSRF on cookie refresh/logout | Medium | **Required:** `X-Requested-With: fetch` (or equivalent) on `POST /auth/refresh` and `/auth/logout`; narrow cookie `Path=/api/v1/auth` |
 | Next.js shadow APIs | Medium | AGENTS.md forbids domain Route Handlers |
 | Map key abuse | Low–Med | Referrer-restricted keys; separate dev/prod |
-| PII (email) | Medium | Minimal profile; privacy page; PIPL awareness for mainland users |
+| PII (email, display name) | Medium | AES-256-CBC + per-field IV at rest; HMAC `email_hash` for support lookup; privacy page; PIPL awareness |
 | Admin reseed in prod | High | Default off; CI seed only |
 | RDS exposure | High | Private subnet; SG to API only; no public RDS |
 | Supply chain | Medium | Lockfile; `npm ci`; Dependabot |

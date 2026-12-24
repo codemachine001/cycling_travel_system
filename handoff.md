@@ -38,6 +38,7 @@
 - [ ] Owner：GitHub `main` Branch protection（Require a pull request）
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
 - [ ] **下一個 coding PR = PR-004** Express API read（regions／cities／routes）
+- [ ] PR-005：passwordless email + social OAuth（見 `docs/product/auth-pii.md`）；需要 Owner 嘅 Google／Apple／Facebook／WeChat app id
 - [ ] Wan：clone + `npm run dev`（placeholder home 仍然得）
 
 ## 5. 已完成
@@ -58,6 +59,12 @@
 順序：PR-002 shared → PR-003 MySQL → **PR-004 API read** → 並行 PR-006 種子同 PR-007 Home+Guides。
 
 ## 7. Agent 交接記錄
+
+### 2026-12-21 — Owner Desktop AI — PII encrypt + passwordless/social reserve
+
+- 做咗：email／display_name AES-256-CBC+IV；`email_hash` HMAC 支援搜尋；`password_hash` 可空；`user_identities`、`email_challenges`；`docs/product/auth-pii.md`
+- 若本地已跑舊 001：`docker compose down -v` 再開
+- 未做：真正寄 magic link、OAuth callback（PR-005）
 
 ### 2026-12-21 — Owner Desktop AI（Grok Build）— PR-002 + PR-003
 
