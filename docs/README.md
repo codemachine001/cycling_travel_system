@@ -16,6 +16,7 @@
 | `product/content-model.md` | 路線／POI／用戶／救助內容模型 | 數據規劃 |
 | `product/muse-prototype-inventory.md` | **2026-12-20 由 Muse 分享站抽出嚟嘅畫面、資料同規則** | 原型盤點（補規劃缺口） |
 | `product/layout-wanderlog-reference.md` | **公開網站 IA**：Home / Guides / Detail / Planner（Wanderlog 佈局 + Muse 內容） | UI 方向（Owner 選定） |
+| `product/auth-pii.md` | 會員 PII AES-256-CBC、email_hash 支援查詢、無密碼電郵註冊、社交登入 | Auth / PII（Owner 選定） |
 | `product/idea-intake.md` | Wan 隨時加功能嘅模板 | 變更流程 |
 | `product/features-muse-notes.md` | Muse 早期功能筆記（planner／最愛／匯出／UGC） | 歷史筆記 |
 | `product/source-code-principles.md` | Muse HTML 只係快照，Git 先係正式 source | 原則 |
