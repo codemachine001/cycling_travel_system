@@ -105,7 +105,7 @@ CREATE TABLE users (
 CREATE TABLE user_identities (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   user_id BIGINT UNSIGNED NOT NULL,
-  provider ENUM('email', 'google', 'apple', 'facebook', 'wechat') NOT NULL,
+  provider ENUM('email', 'google', 'facebook', 'instagram', 'meta') NOT NULL,
   provider_subject VARCHAR(255) NOT NULL,
   created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   PRIMARY KEY (id),

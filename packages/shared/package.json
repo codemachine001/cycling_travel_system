@@ -11,7 +11,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test src/geo.test.ts src/route.test.ts",
+    "test": "tsx --test src/geo.test.ts src/route.test.ts src/auth.test.ts",
     "lint": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

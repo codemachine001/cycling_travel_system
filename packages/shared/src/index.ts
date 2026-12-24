@@ -41,6 +41,15 @@ export {
 } from "./geo.js";
 
 export {
+  AuthProviderZ,
+  META_FAMILY_PROVIDERS,
+  SocialProviderZ,
+  isMetaFamilyProvider,
+  type AuthProvider,
+  type SocialProvider,
+} from "./auth.js";
+
+export {
   FOOD_DIANPING_MIN_SCORE,
   FOOD_PRICE_BANDS_YUAN,
   isFoodRecommendable,

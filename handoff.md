@@ -38,7 +38,7 @@
 - [ ] Owner：GitHub `main` Branch protection（Require a pull request）
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
 - [ ] **下一個 coding PR = PR-004** Express API read（regions／cities／routes）
-- [ ] PR-005：passwordless email + social OAuth（見 `docs/product/auth-pii.md`）；需要 Owner 嘅 Google／Apple／Facebook／WeChat app id
+- [ ] PR-005：passwordless email + SSO（Google + Meta 家族 Facebook／Instagram／Meta）。需要 Owner Google Cloud client 同 Meta app id
 - [ ] Wan：clone + `npm run dev`（placeholder home 仍然得）
 
 ## 5. 已完成

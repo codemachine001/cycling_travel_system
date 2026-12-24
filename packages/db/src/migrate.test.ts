@@ -40,5 +40,9 @@ describe("migrations", () => {
     assert.match(sql, /email_iv BINARY\(16\)/);
     assert.match(sql, /UNIQUE KEY uq_users_email_hash \(email_hash\)/);
     assert.match(sql, /password_hash VARCHAR\(255\) NULL/);
+    assert.match(
+      sql,
+      /provider ENUM\('email', 'google', 'facebook', 'instagram', 'meta'\)/,
+    );
   });
 });
