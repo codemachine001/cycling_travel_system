@@ -561,115 +561,19 @@ export const RouteContentZ = z.object({
 
 ### ER diagram
 
+**Canonical Phase 1 ERD (tables, FKs, enums):** [`erd-phase-1.md`](./erd-phase-1.md) — matches `packages/db/migrations/001_init.sql`.
+
 ```mermaid
 erDiagram
   regions ||--o{ cities : contains
   cities ||--o{ routes : has
   routes ||--o{ waypoints : ordered
   routes ||--o{ pois : has
-  users ||--o{ refresh_tokens : has
-
-  regions {
-    bigint id PK
-    string slug UK
-    string name_zh
-    string name_en
-    string country_code
-    string default_map_provider
-    boolean is_published
-  }
-
-  cities {
-    bigint id PK
-    bigint region_id FK
-    string slug "unique per region"
-    string name_zh
-    string name_en
-    decimal center_lat
-    decimal center_lng
-    boolean is_published
-  }
-
-  routes {
-    bigint id PK
-    bigint city_id FK
-    string slug UK
-    json title
-    json summary
-    enum difficulty
-    decimal distance_km
-    int elevation_gain_m
-    int elevation_loss_m
-    int elevation_min_m
-    int elevation_max_m
-    json track_geojson "LineString WGS-84 only in v1"
-    json bounds
-    string status "draft|published"
-    string content_hash "from Git seed"
-    datetime published_at
-    datetime created_at
-    datetime updated_at
-  }
-
-  waypoints {
-    bigint id PK
-    bigint route_id FK
-    int seq
-    json name
-    decimal lat
-    decimal lng
-    int elevation_m
-    string kind
-  }
-
-  pois {
-    bigint id PK
-    bigint route_id FK
-    json name
-    string kind
-    decimal lat
-    decimal lng
-    text notes
-  }
-
-  users {
-    bigint id PK
-    blob email_ciphertext
-    blob email_iv
-    string email_hash UK
-    blob display_name_ciphertext
-    blob display_name_iv
-    string password_hash "nullable"
-    datetime email_verified_at "nullable"
-    enum role
-    datetime created_at
-  }
-
-  user_identities {
-    bigint id PK
-    bigint user_id FK
-    enum provider
-    string provider_subject
-  }
-
-  email_challenges {
-    bigint id PK
-    string email_hash
-    string token_hash UK
-    enum purpose
-    datetime expires_at
-  }
-
-  refresh_tokens {
-    bigint id PK
-    bigint user_id FK
-    string token_hash UK
-    datetime expires_at
-    datetime revoked_at "nullable"
-    datetime created_at
-    string user_agent "nullable"
-  }
+  users ||--o{ user_identities : sso
+  users ||--o{ refresh_tokens : sessions
 ```
+
+Full attributes, uniques, and enums: [`erd-phase-1.md`](./erd-phase-1.md).
 
 ### Constraints & indexes
 

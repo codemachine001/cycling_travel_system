@@ -10,6 +10,7 @@
 | 檔 | 角色 | 規劃程度 |
 | --- | --- | --- |
 | `design/cycling-travel-system-architecture.md` | **主計劃**：架構決策、資料模型、API、AWS、Phase 1–3、**PR-001…PR-012 實作順序** | 完整工程計劃 |
+| `design/erd-phase-1.md` | **Phase 1 ERD**（同 `001_init.sql` 對齊） | DB 設計圖 |
 | `product/phase-1-review-checklist.md` | Phase 1 驗收清單（等 Owner／Wan 簽名） | 驗收計劃 |
 | `product/wan-content-requirements.md` | Wan 12 項需求 → 階段對照 | 產品範圍計劃 |
 | `product/FEATURE-SPEC.md` | Muse 功能規格（長遠產品願景） | 產品願景 |
