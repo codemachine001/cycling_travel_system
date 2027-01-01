@@ -373,7 +373,7 @@ Env vars:
 
 **Why not access token cookie on API host alone:** every XHR would need credentials and broader CSRF surface; Bearer for access keeps browse/SSR simple. **Why not BFF in v1:** would require Next auth Route Handlers; deferred to Phase 2 if SSR-authenticated pages become required.
 
-**Endpoints:** `POST /auth/register`, `POST /auth/login` (sets refresh cookie + returns access JWT), `POST /auth/refresh` (cookie + CSRF header → new access + rotated refresh), `POST /auth/logout` (CSRF header + revoke + clear cookie), `GET /me` (Bearer; client-only in v1).
+**Endpoints (passwordless email + social — see `docs/product/auth-pii.md`):** `POST /auth/email/start`, `POST /auth/email/verify`, `GET /auth/oauth/:provider/start`, OAuth callback, `POST /auth/refresh`, `POST /auth/logout`, `GET /me`. Password is **not** required for email signup.
 
 **Roles:** `user` | `contributor` | `admin`. In Phase 1, roles do **not** unlock route CRUD; Muse content path remains **PR to `content/`**.
 
@@ -561,96 +561,19 @@ export const RouteContentZ = z.object({
 
 ### ER diagram
 
+**Canonical Phase 1 ERD (tables, FKs, enums):** [`erd-phase-1.md`](./erd-phase-1.md) — matches `packages/db/migrations/001_init.sql`.
+
 ```mermaid
 erDiagram
   regions ||--o{ cities : contains
   cities ||--o{ routes : has
   routes ||--o{ waypoints : ordered
   routes ||--o{ pois : has
-  users ||--o{ refresh_tokens : has
-
-  regions {
-    bigint id PK
-    string slug UK
-    string name_zh
-    string name_en
-    string country_code
-    string default_map_provider
-    boolean is_published
-  }
-
-  cities {
-    bigint id PK
-    bigint region_id FK
-    string slug "unique per region"
-    string name_zh
-    string name_en
-    decimal center_lat
-    decimal center_lng
-    boolean is_published
-  }
-
-  routes {
-    bigint id PK
-    bigint city_id FK
-    string slug UK
-    json title
-    json summary
-    enum difficulty
-    decimal distance_km
-    int elevation_gain_m
-    int elevation_loss_m
-    int elevation_min_m
-    int elevation_max_m
-    json track_geojson "LineString WGS-84 only in v1"
-    json bounds
-    string status "draft|published"
-    string content_hash "from Git seed"
-    datetime published_at
-    datetime created_at
-    datetime updated_at
-  }
-
-  waypoints {
-    bigint id PK
-    bigint route_id FK
-    int seq
-    json name
-    decimal lat
-    decimal lng
-    int elevation_m
-    string kind
-  }
-
-  pois {
-    bigint id PK
-    bigint route_id FK
-    json name
-    string kind
-    decimal lat
-    decimal lng
-    text notes
-  }
-
-  users {
-    bigint id PK
-    string email UK
-    string password_hash
-    string display_name
-    enum role
-    datetime created_at
-  }
-
-  refresh_tokens {
-    bigint id PK
-    bigint user_id FK
-    string token_hash UK
-    datetime expires_at
-    datetime revoked_at "nullable"
-    datetime created_at
-    string user_agent "nullable"
-  }
+  users ||--o{ user_identities : sso
+  users ||--o{ refresh_tokens : sessions
 ```
+
+Full attributes, uniques, and enums: [`erd-phase-1.md`](./erd-phase-1.md).
 
 ### Constraints & indexes
 
@@ -658,6 +581,8 @@ erDiagram
 - `UNIQUE(cities.region_id, cities.slug)` — **not** global city slug uniqueness
 - `UNIQUE(routes.slug)`
 - `UNIQUE(waypoints.route_id, seq)`
+- `UNIQUE(users.email_hash)`
+- `UNIQUE(user_identities.provider, provider_subject)`
 - `UNIQUE(refresh_tokens.token_hash)`
 - Index `routes(city_id, status, difficulty)`
 - Index `refresh_tokens(user_id, expires_at)`
@@ -746,7 +671,7 @@ Rejected: dual source of truth. API CRUD deferred to Phase 2 with explicit draft
 | CSRF on cookie refresh/logout | Medium | **Required:** `X-Requested-With: fetch` (or equivalent) on `POST /auth/refresh` and `/auth/logout`; narrow cookie `Path=/api/v1/auth` |
 | Next.js shadow APIs | Medium | AGENTS.md forbids domain Route Handlers |
 | Map key abuse | Low–Med | Referrer-restricted keys; separate dev/prod |
-| PII (email) | Medium | Minimal profile; privacy page; PIPL awareness for mainland users |
+| PII (email, display name) | Medium | AES-256-CBC + per-field IV at rest; HMAC `email_hash` for support lookup; privacy page; PIPL awareness |
 | Admin reseed in prod | High | Default off; CI seed only |
 | RDS exposure | High | Private subnet; SG to API only; no public RDS |
 | Supply chain | Medium | Lockfile; `npm ci`; Dependabot |

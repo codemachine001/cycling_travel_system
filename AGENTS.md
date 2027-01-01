@@ -31,7 +31,7 @@ Applies to Owner agents, Wan’s Meta Muse, Muse Code, and every other coding ag
 ## Do not
 
 - Commit or push to **`main`**.
-- Commit secrets, real `.env`, map keys, AWS keys.
+- Commit secrets, real `.env`, map keys, AWS keys, `PII_ENCRYPTION_KEY`, `EMAIL_HASH_PEPPER`.
 - Change `infra/**`, production workflows, or auth crypto without Owner request.
 - Invent ratings, prices, popularity, or photo provenance.
 - Use waypoints alone as the cycling track — published routes need dense `track_geojson` / GPX.
@@ -45,3 +45,4 @@ See `docs/runbooks/preview-for-wan.md` and `docs/runbooks/local-dev.md`.
 
 - Access: `Authorization: Bearer` (client memory). SSR remains anonymous.
 - Refresh: httpOnly cookie on **API host only**; require `X-Requested-With: fetch` on refresh/logout.
+- Email/display name: AES-256-CBC + IV in DB (`packages/db` only). Support search uses `email_hash`. Email signup is passwordless (magic link). Social identities: `user_identities`. See `docs/product/auth-pii.md`.

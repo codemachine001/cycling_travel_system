@@ -1,37 +1,56 @@
-/** Shared contracts — expand with Zod + WGS84↔GCJ-02 in PR-002 */
+export {
+  CityZ,
+  DifficultyZ,
+  ElevationZ,
+  LocalizedStringZ,
+  MAP_PROVIDER_BY_REGION,
+  MapProviderZ,
+  PoiKindZ,
+  PoiZ,
+  RegionZ,
+  RoadClassZ,
+  RouteContentZ,
+  RouteStatusZ,
+  SlugZ,
+  TrackGeojsonZ,
+  WaypointKindZ,
+  WaypointZ,
+  type City,
+  type Difficulty,
+  type Elevation,
+  type LocalizedString,
+  type MapProvider,
+  type Poi,
+  type PoiKind,
+  type Region,
+  type RoadClass,
+  type RouteContent,
+  type RouteStatus,
+  type TrackGeojson,
+  type Waypoint,
+} from "./route.js";
 
-export type LocalizedString = {
-  zh: string;
-  en: string;
-};
+export {
+  displayLineString,
+  displayPoint,
+  gcj02ToWgs84,
+  needsGcj02Display,
+  outOfChina,
+  wgs84ToGcj02,
+  type LatLng,
+} from "./geo.js";
 
-export type Difficulty = "easy" | "moderate" | "hard" | "expert";
+export {
+  AuthProviderZ,
+  META_FAMILY_PROVIDERS,
+  SocialProviderZ,
+  isMetaFamilyProvider,
+  type AuthProvider,
+  type SocialProvider,
+} from "./auth.js";
 
-/** Road classification (Wan requirement #8) */
-export type RoadClass =
-  | "bike_lane"
-  | "shared_road_ok"
-  | "discouraged_or_forbidden";
-
-/** POI kinds for map-first layers (Wan #1, #9–11) */
-export type PoiKind =
-  | "food"
-  | "sight"
-  | "support_cafe"
-  | "support_mall"
-  | "support_repair"
-  | "support_pump"
-  | "metro"
-  | "border"
-  | "retreat"
-  | "rescue";
-
-export const MAP_PROVIDER_BY_REGION = {
-  mainland: ["gaode", "tianditu"] as const,
-  hongKong: ["google", "osm"] as const,
-  taiwan: ["google"] as const,
-  japan: ["google"] as const,
-} as const;
-
-/** Dianping food policy: do not recommend below this score when known */
-export const FOOD_DIANPING_MIN_SCORE = 4.1;
+export {
+  FOOD_DIANPING_MIN_SCORE,
+  FOOD_PRICE_BANDS_YUAN,
+  isFoodRecommendable,
+} from "./food.js";

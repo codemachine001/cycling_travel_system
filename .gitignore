@@ -17,6 +17,7 @@ website-export-snapshot.html
 cdk.out/
 infra/cdk.out/
 *.js.map
+*.tsbuildinfo
 apps/mobile/.expo/
 apps/mobile/ios/
 apps/mobile/android/

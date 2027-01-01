@@ -2,7 +2,12 @@
   "name": "@cts/config",
   "version": "0.1.0",
   "private": true,
+  "files": [
+    "tsconfig.base.json"
+  ],
   "scripts": {
-    "lint": "echo \"config: shared eslint/tsconfig placeholders\""
+    "lint": "echo \"@cts/config: tsconfig.base.json only (eslint later)\"",
+    "typecheck": "echo \"@cts/config: no TS sources\"",
+    "test": "echo \"@cts/config: no tests\""
   }
 }

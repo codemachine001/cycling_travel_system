@@ -17,13 +17,16 @@ npm run dev
 - Web: http://localhost:3000  
 - API: http://localhost:4000/api/v1/healthz  
 
-## Database (from PR-003 onward)
+## Database (PR-003)
 
 ```bash
-npm run db:up
-npm run db:migrate
-npm run seed
+cp .env.example .env   # DATABASE_URL already matches docker-compose
+npm run db:up          # docker compose MySQL 8.4
+npm run db:migrate     # mysql2 runner → packages/db/migrations
+# npm run seed         # PR-006
 ```
+
+Details: `packages/db/README.md`.
 
 ## Useful docs
 

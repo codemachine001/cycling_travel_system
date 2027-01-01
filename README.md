@@ -68,6 +68,7 @@ Index of planning files: **`docs/README.md`**.
 - Muse feature spec: `docs/product/FEATURE-SPEC.md`
 - Muse share-site inventory (2026-12-20): `docs/product/muse-prototype-inventory.md`
 - Public UI layout (Wanderlog-style): `docs/product/layout-wanderlog-reference.md`
+- Member PII + passwordless/social auth: `docs/product/auth-pii.md`
 - Architecture + PR plan: `docs/design/cycling-travel-system-architecture.md`
 
 ## License / privacy
