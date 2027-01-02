@@ -21,7 +21,7 @@
 - GitHub：`https://github.com/codemachine001/cycling_travel_system.git`
 - **本機 clone：** `C:\Users\wyman\OneDrive\Documents\Projects\cycling_travel_system`
 - `main`：PR #3 已 merge（shared Zod/geo + MySQL + PII/SSO + ERD）
-- **進行中：** `docs/api-security-errors` — PR-004 安全／錯誤契約（未寫 Express routes）
+- **進行中：** `feat/api-read-routes` — PR-004 Express 讀 API（GUID／rate limit／標準錯誤／regions／routes）
 - 可運行 Next／Express 業務仍未做；`content/routes/` 種子仍空
 - Hosting 計劃：AWS Amplify web + ECS API + RDS `ap-southeast-1`（未 deploy）
 
@@ -38,7 +38,7 @@
 - [ ] Owner merge `docs/api-security-errors`；本機 `npm run db:migrate`（002）
 - [ ] Owner：GitHub `main` Branch protection（Require a pull request）
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
-- [ ] **下一個 coding PR = PR-004** Express 讀 API（跟 `docs/design/api-security-and-errors.md`）
+- [ ] Owner merge PR-004 `feat/api-read-routes`；本機 `npm run db:migrate`（002）後 `npm run dev -w @cts/api`
 - [ ] PR-005：passwordless email + SSO（Google + Meta 家族 Facebook／Instagram／Meta）。需要 Owner Google Cloud client 同 Meta app id
 - [ ] Wan：clone + `npm run dev`（placeholder home 仍然得）
 
