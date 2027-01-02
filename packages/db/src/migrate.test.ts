@@ -15,7 +15,18 @@ describe("migrations", () => {
       .filter((n) => /^\d+.*\.sql$/i.test(n))
       .sort();
     assert.ok(files.includes("001_init.sql"));
+    assert.ok(files.includes("002_api_error_logs.sql"));
     assert.deepEqual(files, [...files].sort());
+  });
+
+  it("002_api_error_logs.sql keys errors by request_guid", () => {
+    const sql = readFileSync(
+      path.join(migrationsDir, "002_api_error_logs.sql"),
+      "utf8",
+    );
+    assert.match(sql, /CREATE TABLE api_error_logs\b/);
+    assert.match(sql, /request_guid CHAR\(36\) NOT NULL/);
+    assert.match(sql, /PRIMARY KEY \(request_guid\)/);
   });
 
   it("001_init.sql creates required tables and city uniqueness", () => {

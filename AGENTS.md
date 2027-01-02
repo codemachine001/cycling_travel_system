@@ -21,7 +21,7 @@ Applies to Owner agents, Wan’s Meta Muse, Muse Code, and every other coding ag
 ## Do
 
 1. Prefer TypeScript. Shared types/Zod live in `packages/shared`.
-2. Domain data goes through **`apps/api`** (`/api/v1/...`). **No Next.js Route Handlers for domain data.**
+2. Domain data goes through **`apps/api`** (`/api/v1/...`). **No Next.js Route Handlers for domain data.** SQL via `mysql2` placeholders + Zod only. JSON errors: `{ error: { code, message, requestGuid } }`. Echo `X-Request-Guid`. See `docs/design/api-security-and-errors.md`.
 3. Phase 1 route writes: **Git `content/routes/` only** (`.md` + sibling `.gpx`/`.geojson`). Seed upserts by slug.
 4. Maps: mainland **Gaode / Tianditu**; HK/TW/JP prefer **Google Maps**; never Google as mainland basemap. Store WGS-84; convert for GCJ-02 display.
 5. Food POIs: Dianping **&lt; 4.1 → do not recommend**; always show source + date or 「未查到」.
