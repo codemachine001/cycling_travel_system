@@ -13,6 +13,7 @@ export function createPool(databaseUrl: string): mysql.Pool {
     waitForConnections: true,
     connectionLimit: 10,
     namedPlaceholders: false,
+    dateStrings: ["DATE"],
   });
 }
 

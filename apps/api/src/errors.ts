@@ -42,11 +42,29 @@ export class AppError extends Error {
       const msg = first ? `${first.path.join(".")}: ${first.message}` : "Invalid request";
       return new AppError("VALIDATION_ERROR", msg);
     }
+    if (isBodyParserError(err)) {
+      if (err.type === "entity.too.large" || err.status === 413) {
+        return new AppError("VALIDATION_ERROR", "Request body too large", 413);
+      }
+      return new AppError("VALIDATION_ERROR", "Malformed JSON body", 400);
+    }
     if (isDbUnavailable(err)) {
       return new AppError("DB_UNAVAILABLE", "Database unavailable");
     }
     return new AppError("INTERNAL_ERROR", "Internal server error");
   }
+}
+
+function isBodyParserError(
+  err: unknown,
+): err is Error & { status?: number; type?: string } {
+  if (!(err instanceof Error)) return false;
+  const rec = err as Error & { status?: number; type?: string };
+  return (
+    rec.type === "entity.parse.failed" ||
+    rec.type === "entity.too.large" ||
+    (err instanceof SyntaxError && rec.status === 400)
+  );
 }
 
 export function isDbUnavailable(err: unknown): boolean {

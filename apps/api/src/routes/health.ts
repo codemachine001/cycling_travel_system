@@ -5,10 +5,13 @@ import { jsonResponse } from "../json.js";
 import { createRateLimiter } from "../middleware/rateLimit.js";
 import { asyncHandler } from "../asyncHandler.js";
 
-export function healthRouter(db: Db): Router {
+export function healthRouter(
+  db: Db,
+  opts?: { readyzRateLimit?: number },
+): Router {
   const router = Router();
   const readyLimit = createRateLimiter({
-    limit: Number(process.env["READYZ_RATE_LIMIT"] ?? 30),
+    limit: opts?.readyzRateLimit ?? Number(process.env["READYZ_RATE_LIMIT"] ?? 30),
   });
 
   router.get(

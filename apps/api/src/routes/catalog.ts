@@ -47,6 +47,8 @@ type RouteListRow = {
 
 type RouteDetailRow = RouteListRow & {
   id: number;
+  country_code: string;
+  default_map_provider: string;
   elevation_gain_m: number | null;
   elevation_loss_m: number | null;
   elevation_min_m: number | null;
@@ -81,6 +83,25 @@ function num(v: string | number | null | undefined): number | null {
   if (v === null || v === undefined) return null;
   const n = typeof v === "number" ? v : Number(v);
   return Number.isFinite(n) ? n : null;
+}
+
+function formatDateOnly(v: string | Date | null): string | null {
+  if (v === null || v === undefined) return null;
+  if (v instanceof Date) {
+    return Number.isNaN(v.getTime()) ? null : v.toISOString().slice(0, 10);
+  }
+  return String(v);
+}
+
+function parseBounds(value: unknown): unknown {
+  if (typeof value === "string") {
+    try {
+      return JSON.parse(value) as unknown;
+    } catch {
+      return null;
+    }
+  }
+  return value ?? null;
 }
 
 export function catalogRouter(db: Db): Router {
@@ -137,7 +158,11 @@ export function catalogRouter(db: Db): Router {
     "/routes",
     asyncHandler(async (req, res) => {
       const q = ListQueryZ.parse(req.query);
-      const where = ["rt.status = ?"];
+      const where = [
+        "rt.status = ?",
+        "c.is_published = 1",
+        "reg.is_published = 1",
+      ];
       const params: Array<string | number> = ["published"];
       if (q.region) {
         where.push("reg.slug = ?");
@@ -181,7 +206,7 @@ export function catalogRouter(db: Db): Router {
          WHERE ${whereSql}
          ORDER BY rt.slug ASC
          LIMIT ? OFFSET ?`,
-        [...params, q.pageSize, offset],
+        [...params, String(q.pageSize), String(offset)],
       );
       jsonResponse(res, {
         data: asRows<RouteListRow>(rows).map((r) => ({
@@ -207,9 +232,9 @@ export function catalogRouter(db: Db): Router {
       if (!track) throw new AppError("NOT_FOUND", "Track not found");
       const [wps] = await db.execute(
         `SELECT seq, name, lat, lng, elevation_m, kind
-         FROM waypoints WHERE route_id = (SELECT id FROM routes WHERE slug = ?)
+         FROM waypoints WHERE route_id = ?
          ORDER BY seq ASC`,
-        [slug],
+        [detail.id],
       );
       const features: unknown[] = [
         {
@@ -247,6 +272,7 @@ export function catalogRouter(db: Db): Router {
          FROM pois WHERE route_id = ?`,
         [routeId],
       );
+      const bounds = parseBounds(r.bounds);
       jsonResponse(res, {
         data: {
           slug: r.slug,
@@ -256,6 +282,7 @@ export function catalogRouter(db: Db): Router {
           distanceKm: num(r.distance_km),
           citySlug: r.city_slug,
           regionSlug: r.region_slug,
+          countryCode: r.country_code,
           elevation: {
             gainM: r.elevation_gain_m,
             lossM: r.elevation_loss_m,
@@ -263,7 +290,11 @@ export function catalogRouter(db: Db): Router {
             maxM: r.elevation_max_m,
           },
           trackGeojson: parseTrack(r.track_geojson),
-          bounds: r.bounds,
+          bounds,
+          map: {
+            defaultProviderHint: r.default_map_provider,
+            bounds,
+          },
           waypoints: asRows<WaypointRow>(wps).map((w) => ({
             seq: w.seq,
             name: localized(w.name),
@@ -282,7 +313,7 @@ export function catalogRouter(db: Db): Router {
               notes: p.notes,
               score,
               scoreSource: p.score_source,
-              scoreDate: p.score_date,
+              scoreDate: formatDateOnly(p.score_date),
               avgYuan: num(p.avg_yuan),
               recommend:
                 p.kind === "food" ? isFoodRecommendable(score) : undefined,
@@ -301,11 +332,15 @@ async function loadPublishedRoute(db: Db, slug: string): Promise<RouteDetailRow>
     `SELECT rt.id, rt.slug, rt.title, rt.summary, rt.difficulty, rt.distance_km,
             rt.elevation_gain_m, rt.elevation_loss_m, rt.elevation_min_m, rt.elevation_max_m,
             rt.track_geojson, rt.bounds, rt.status,
-            c.slug AS city_slug, reg.slug AS region_slug
+            c.slug AS city_slug, reg.slug AS region_slug,
+            reg.country_code, reg.default_map_provider
      FROM routes rt
      INNER JOIN cities c ON c.id = rt.city_id
      INNER JOIN regions reg ON reg.id = c.region_id
-     WHERE rt.slug = ? AND rt.status = 'published'
+     WHERE rt.slug = ?
+       AND rt.status = 'published'
+       AND c.is_published = 1
+       AND reg.is_published = 1
      LIMIT 1`,
     [slug],
   );

@@ -11,11 +11,22 @@ export function createRateLimiter(opts: {
 }): (req: Request, res: Response, next: NextFunction) => void {
   const windowMs = opts.windowMs ?? 60_000;
   const buckets = new Map<string, Bucket>();
+  let nextSweepAt = Date.now() + windowMs;
+
+  const sweepExpired = (now: number): void => {
+    for (const [k, b] of buckets) {
+      if (now >= b.resetAt) buckets.delete(k);
+    }
+    nextSweepAt = now + windowMs;
+  };
 
   return (req, res, next) => {
     if (opts.skip?.(req)) return next();
-    const key = clientIp(req);
     const now = Date.now();
+    if (now >= nextSweepAt || buckets.size > 10_000) {
+      sweepExpired(now);
+    }
+    const key = clientIp(req);
     let bucket = buckets.get(key);
     if (!bucket || now >= bucket.resetAt) {
       bucket = { count: 0, resetAt: now + windowMs };

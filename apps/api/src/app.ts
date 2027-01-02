@@ -10,7 +10,7 @@ import { healthRouter } from "./routes/health.js";
 
 export function createApp(
   db: Db,
-  opts?: { rateLimit?: number },
+  opts?: { rateLimit?: number; readyzRateLimit?: number },
 ): express.Express {
   const app = express();
   if (process.env["TRUST_PROXY"] === "true") {
@@ -46,12 +46,14 @@ export function createApp(
     createRateLimiter({
       limit: globalLimit,
       skip: (req) =>
-        req.method === "OPTIONS" || req.path.endsWith("/healthz"),
+        req.method === "OPTIONS" ||
+        req.path === "/api/v1/healthz" ||
+        req.path === "/api/v1/readyz",
     }),
   );
 
   const v1 = express.Router();
-  v1.use(healthRouter(db));
+  v1.use(healthRouter(db, { readyzRateLimit: opts?.readyzRateLimit }));
   v1.use(catalogRouter(db));
   app.use("/api/v1", v1);
 

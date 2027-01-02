@@ -21,17 +21,18 @@ export function errorHandler(db: Db) {
       },
     });
 
-    void persistError(db, req, appErr, err);
+    void persistError(db, req, requestGuid, appErr, err);
   };
 }
 
 async function persistError(
   db: Db,
   req: Request,
+  requestGuid: string,
   appErr: AppError,
   original: unknown,
 ): Promise<void> {
-  if (appErr.code === "RATE_LIMITED") return;
+  if (appErr.code === "RATE_LIMITED" || appErr.code === "DB_UNAVAILABLE") return;
   const stack =
     original instanceof Error && appErr.code === "INTERNAL_ERROR"
       ? original.stack?.slice(0, 8000) ?? null
@@ -51,7 +52,7 @@ async function persistError(
          stack = VALUES(stack),
          ip = VALUES(ip)`,
       [
-        req.requestGuid,
+        requestGuid,
         req.method,
         req.originalUrl?.slice(0, 512) ?? req.path,
         appErr.httpStatus,
