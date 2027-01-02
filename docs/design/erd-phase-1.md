@@ -15,6 +15,16 @@ erDiagram
   users ||--o{ user_identities : sso
   users ||--o{ refresh_tokens : sessions
 
+  api_error_logs {
+    char request_guid PK
+    datetime occurred_at
+    varchar method
+    varchar path
+    smallint status_code
+    varchar error_code
+    varchar message
+  }
+
   regions {
     bigint id PK
     varchar slug UK

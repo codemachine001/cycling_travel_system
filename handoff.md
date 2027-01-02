@@ -9,6 +9,7 @@
 - 產品規格：`docs/product/FEATURE-SPEC.md`、`docs/product/wan-content-requirements.md`
 - Phase 1 檢視清單：`docs/product/phase-1-review-checklist.md`
 - 架構／PR 計劃：`docs/design/cycling-travel-system-architecture.md`
+- API 安全／錯誤：`docs/design/api-security-and-errors.md`
 - **docs 目錄：** `docs/README.md`（規劃散落邊份檔）
 - Muse 分享站盤點：`docs/product/muse-prototype-inventory.md`
 - **公開網站佈局：** `docs/product/layout-wanderlog-reference.md`（Wanderlog 式 Home／Guides／地圖右欄；內容用 Muse）
@@ -19,8 +20,8 @@
 
 - GitHub：`https://github.com/codemachine001/cycling_travel_system.git`
 - **本機 clone：** `C:\Users\wyman\OneDrive\Documents\Projects\cycling_travel_system`
-- `main`：PR #2 已 merge（docs + Wanderlog IA）。**未保護 branch**（Owner 待開 Require PR）
-- **進行中 branch：** `feat/shared-zod-geo-db` — PR-002 + PR-003
+- `main`：PR #3 已 merge（shared Zod/geo + MySQL + PII/SSO + ERD）
+- **進行中：** `docs/api-security-errors` — PR-004 安全／錯誤契約（未寫 Express routes）
 - 可運行 Next／Express 業務仍未做；`content/routes/` 種子仍空
 - Hosting 計劃：AWS Amplify web + ECS API + RDS `ap-southeast-1`（未 deploy）
 
@@ -34,10 +35,10 @@
 
 ## 4. 進行中
 
-- [ ] Owner review／merge **PR-002+003** branch `feat/shared-zod-geo-db`
+- [ ] Owner merge `docs/api-security-errors`；本機 `npm run db:migrate`（002）
 - [ ] Owner：GitHub `main` Branch protection（Require a pull request）
 - [ ] Owner：如私人 repo，邀請 Wan 做 Collaborator
-- [ ] **下一個 coding PR = PR-004** Express API read（regions／cities／routes）
+- [ ] **下一個 coding PR = PR-004** Express 讀 API（跟 `docs/design/api-security-and-errors.md`）
 - [ ] PR-005：passwordless email + SSO（Google + Meta 家族 Facebook／Instagram／Meta）。需要 Owner Google Cloud client 同 Meta app id
 - [ ] Wan：clone + `npm run dev`（placeholder home 仍然得）
 
@@ -47,6 +48,7 @@
 - 2026-12-16：新增 Wan 從 GitHub checkout 指南；Phase 1 review checklist；`main` 已 push
 - 2026-12-16：文件化「禁止直接改 main」→ `CONTRIBUTING.md` + `AGENTS.md`
 - 2026-12-20：Muse 分享站盤點 + Wanderlog IA → PR https://github.com/codemachine001/cycling_travel_system/pull/2
+- 2026-12-21：PR #3 merge（Zod/geo、MySQL、PII、SSO、ERD）
 
 ## 6. 其他 agent 開工
 
@@ -59,6 +61,12 @@
 順序：PR-002 shared → PR-003 MySQL → **PR-004 API read** → 並行 PR-006 種子同 PR-007 Home+Guides。
 
 ## 7. Agent 交接記錄
+
+### 2026-12-21 — Owner Desktop AI — API security/error design
+
+- 做咗：`docs/design/api-security-and-errors.md`；migration `002_api_error_logs.sql`
+- 鎖定：rate limit + `X-RateLimit-*`；JSON XSS 頭；parameterized SQL；`X-Request-Guid`；標準 `{ error }`；錯誤入 DB
+- 下一個：PR-004 實作 Express routes
 
 ### 2026-12-21 — Owner Desktop AI — PII encrypt + passwordless/social reserve
 
