@@ -921,9 +921,9 @@ Incremental, independently reviewable PRs from an empty repository to Phase 1. A
 - **Description:** Runnable local schema matching the ER model.
 
 ### PR-004 — Express API read skeleton + CORS baseline
-- **Files/components:** `apps/api` healthz/readyz, regions/cities/routes **read** endpoints, Zod validation, **CORS allowlist** from `WEB_ORIGIN`, basic global rate limit, Dockerfile
+- **Files/components:** `apps/api` healthz/readyz, regions/cities/routes **read** endpoints, Zod validation, **CORS allowlist** from `WEB_ORIGIN`, global rate limit + `X-RateLimit-*`, `X-Request-Guid`, standard `{ error: { code, message, requestGuid } }`, `api_error_logs`, parameterized SQL, Dockerfile
 - **Depends on:** PR-003
-- **Description:** First vertical read slice; safe cross-origin defaults before auth.
+- **Description:** First vertical read slice. Security/error contract: `docs/design/api-security-and-errors.md`.
 
 ### PR-005 — JWT auth (Bearer + refresh cookie) & rate limits
 - **Files/components:** auth register/login/refresh/logout, `refresh_tokens` usage, Bearer middleware, **`X-Requested-With` required on refresh/logout**, stricter login/register rate limits, cookie attributes; AGENTS.md auth/SSR-anonymous notes
